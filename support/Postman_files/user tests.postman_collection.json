@@ -1,0 +1,132 @@
+{
+  "info": {
+    "_postman_id": "f76ee9e0-2534-472c-ba8a-71710f523f3c",
+    "name": "user tests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52083224",
+    "_collection_link": "https://go.postman.co/collection/52083224-f76ee9e0-2534-472c-ba8a-71710f523f3c?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Sign up",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "email",
+              "value": "client_02@kahuna.com",
+              "type": "text",
+              "uuid": "89012874-3708-43bf-a7f1-94ac679932ac"
+            },
+            {
+              "key": "password",
+              "value": "abc123",
+              "type": "text",
+              "uuid": "72e6c45b-6b33-471d-bede-dd5fc7f29cbe"
+            },
+            {
+              "key": "accessLevel",
+              "value": "",
+              "type": "text",
+              "uuid": "fe1e2b20-60e1-4ad6-a81b-4cc87e9d84e7"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_uri}}/signup",
+          "host": [
+            "{{base_uri}}"
+          ],
+          "path": [
+            "signup"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Login",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "let responseBody = pm.response.json();\r",
+              "pm.environment.set(\"user\", responseBody.data.user);\r",
+              "pm.environment.set(\"token\", responseBody.data.token);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "email",
+              "value": "admin_03@kahuna.com",
+              "type": "text",
+              "uuid": "cc3b26ea-134f-43bc-bf4c-42f73ca3486d"
+            },
+            {
+              "key": "password",
+              "value": "abc123",
+              "type": "text",
+              "uuid": "c1ee2abc-607b-491a-93c3-edae462f8774"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_uri}}/login",
+          "host": [
+            "{{base_uri}}"
+          ],
+          "path": [
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Logout",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-API-USER",
+            "value": "{{user}}",
+            "type": "text"
+          },
+          {
+            "key": "X-API-KEY",
+            "value": "{{token}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": []
+        },
+        "url": {
+          "raw": "{{base_uri}}/logout",
+          "host": [
+            "{{base_uri}}"
+          ],
+          "path": [
+            "logout"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

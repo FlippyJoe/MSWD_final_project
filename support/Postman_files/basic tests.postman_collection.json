@@ -1,0 +1,45 @@
+{
+  "info": {
+    "_postman_id": "d2e80563-a9a8-491c-89b1-e76b5e362fd9",
+    "name": "basic tests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52083224",
+    "_collection_link": "https://go.postman.co/collection/52083224-d2e80563-a9a8-491c-89b1-e76b5e362fd9?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "test api",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_uri}}/",
+          "host": [
+            "{{base_uri}}"
+          ],
+          "path": [
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "test 404",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_uri}}/pastizzi",
+          "host": [
+            "{{base_uri}}"
+          ],
+          "path": [
+            "pastizzi"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

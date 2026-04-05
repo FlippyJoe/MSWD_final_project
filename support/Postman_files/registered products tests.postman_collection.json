@@ -1,0 +1,129 @@
+{
+  "info": {
+    "_postman_id": "992e2777-e0ee-464b-9705-5e7fa368edcb",
+    "name": "registered products tests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52083224",
+    "_collection_link": "https://go.postman.co/collection/52083224-992e2777-e0ee-464b-9705-5e7fa368edcb?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Register product",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-API-USER",
+            "value": "{{user}}",
+            "type": "text"
+          },
+          {
+            "key": "X-API-KEY",
+            "value": "{{token}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "serial",
+              "value": "KHWM8199911",
+              "type": "text",
+              "uuid": "27b54669-3f20-4860-a83c-8f742dca8c20"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_uri}}/registration",
+          "host": [
+            "{{base_uri}}"
+          ],
+          "path": [
+            "registration"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get all registrations for logged in users",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-USER",
+            "value": "{{user}}",
+            "type": "text"
+          },
+          {
+            "key": "X-API-KEY",
+            "value": "{{token}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "serial",
+              "value": "",
+              "type": "text",
+              "uuid": "27b54669-3f20-4860-a83c-8f742dca8c20"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_uri}}/registration/",
+          "host": [
+            "{{base_uri}}"
+          ],
+          "path": [
+            "registration",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get registration by serial number",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-USER",
+            "value": "{{user}}",
+            "type": "text"
+          },
+          {
+            "key": "X-API-KEY",
+            "value": "{{token}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": []
+        },
+        "url": {
+          "raw": "{{base_uri}}/registration/253",
+          "host": [
+            "{{base_uri}}"
+          ],
+          "path": [
+            "registration",
+            "253"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

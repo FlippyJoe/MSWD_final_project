@@ -1,0 +1,70 @@
+*, *::before, *::after{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color:rgb(3, 3, 96);
+    --font-color:wheat;
+    --btn-color:rgb(7, 7, 223);
+    --btn-hover-color:rgba(7, 7, 223, 0.466);
+
+    --h1-size:clamp(1.8rem, 2vw, 2rem);
+}
+
+body{
+    background-color: var(--primary-color);
+    color: var(--font-color);
+}
+
+
+
+.kahuna-header{
+    text-align: center;
+    font-size: var(--h1-size);
+    position: relative;
+    margin-top: 5px;
+}
+
+.kahuna-header::after{
+    position: absolute;
+    content: '';
+    width: 100%;
+    height: 1px;
+    background: var(--font-color);
+    left: 0;
+    bottom: -5px;
+}
+
+button{
+    background-color: var(--btn-color);
+    color: var(--font-color);
+}
+
+.options{
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+
+
+.options li{
+    list-style: none;
+    border-radius: 8px;
+    width: 120px;
+    text-align: center;
+    padding: 5px;
+    box-shadow: 5px 5px 8px grey;
+    background-color: var(--btn-color);
+    cursor: pointer;
+    transition: all 300ms;
+}
+
+.options li:hover{
+    background-color: var(--btn-hover-color);
+    box-shadow: 2px 2px 8px grey;
+}
