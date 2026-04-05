@@ -54,7 +54,7 @@ Table Products contains the attributes of the products being offered by Kahuna. 
     - not null
 
 #### Users table
-The Users table contains information about the user of the platform. There are two possibilities in terms of access level: one can be either *admin* or *user*. Level *admin* has all the access as *user*, extended by the option of adding products to the database.
+The Users table contains information about the user of the platform. There are two possibilities in terms of access level: one can be either *admin* or *client*. Level *admin* has all the access as *client*, extended by the option of adding products to the database.
 
 ##### Columns:
 - id *(Auto-generated unique identifier)*
