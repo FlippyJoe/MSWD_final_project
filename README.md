@@ -70,8 +70,8 @@ The Users table contains information about the user of the platform. There are t
     - type: varchar(255)
     - not null
 - accessLevel *(user provided data)*
-    - type: enum(user, admin)
-    - default: user
+    - type: enum(client, admin)
+    - default: client
     - not null
 
 #### Registrations table
