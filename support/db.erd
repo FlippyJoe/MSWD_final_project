@@ -313,18 +313,18 @@
         "tableId": "NYf6nvaEMqXphZl__rU31",
         "name": "accessLevel",
         "comment": "",
-        "dataType": "ENUM(user,admin)",
+        "dataType": "ENUM(client,admin)",
         "default": "user",
         "options": 8,
         "ui": {
           "keys": 0,
           "widthName": 63,
           "widthComment": 60,
-          "widthDataType": 101,
+          "widthDataType": 108,
           "widthDefault": 60
         },
         "meta": {
-          "updateAt": 1772300396188,
+          "updateAt": 1775412384878,
           "createAt": 1772300396188
         }
       },
@@ -578,32 +578,6 @@
           "createAt": 1772300396189
         }
       },
-      "Y7CoiDihmY85kIwjdKKwu": {
-        "id": "Y7CoiDihmY85kIwjdKKwu",
-        "identification": true,
-        "relationshipType": 4,
-        "startRelationshipType": 2,
-        "start": {
-          "tableId": "fS7hWzvH4GAiKgctHQYLY",
-          "columnIds": [
-            "2rtAQomqzQtKc-9mI12hY"
-          ],
-          "x": 267,
-          "y": 202,
-          "direction": 8
-        },
-        "end": {
-          "tableId": "zZ4CmVV93rmF5w09i5c72",
-          "columnIds": [],
-          "x": 279.5,
-          "y": 356,
-          "direction": 4
-        },
-        "meta": {
-          "updateAt": 1772300396189,
-          "createAt": 1772300396189
-        }
-      },
       "lHPANEkTlXYWSZwzuD2WH": {
         "id": "lHPANEkTlXYWSZwzuD2WH",
         "identification": false,
@@ -614,7 +588,7 @@
           "columnIds": [
             "KLfyiZTo5ygFITHJO1CR8"
           ],
-          "x": 895,
+          "x": 898.5,
           "y": 380,
           "direction": 4
         },

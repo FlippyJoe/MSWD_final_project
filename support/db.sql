@@ -41,8 +41,8 @@ CREATE TABLE IF NOT EXISTS Users(
 -- test the table
 SELECT * FROM Users;
 
--- ALTER TABLE Users
--- MODIFY accessLevel ENUM('client', 'admin') NOT NULL DEFAULT 'client'; 
+ALTER TABLE Users
+MODIFY accessLevel ENUM('client', 'admin') NOT NULL DEFAULT 'client'; 
 -- DELETE FROM Users;
 
 
