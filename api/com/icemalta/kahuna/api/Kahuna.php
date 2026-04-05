@@ -110,7 +110,7 @@ $endpoints["product"] = function (string $requestMethod, array $requestData): vo
          }
 
         // Check if user is admin
-        $user = User::loadUser((int)$requestData['user']); // As in class constructor the id is strictly string I apply a type cast here -> accepting only int file type
+        $user = User::loadUser((int)$requestData['user']); // Casitng the id is necessary as data from request is usually string based
         if(!$user || $user->getAccessLevel() !== 'admin'){
             sendResponse(null, 403, 'Admin access required');
             return;
