@@ -43,7 +43,7 @@ class User implements JsonSerializable
         ];
     }
 
-    /* Registering a user account, or updating it. To update a profile, the user needs to be logged in */
+    /* Registering a user account */
 
     public static function save(User $user): User
     {
@@ -64,14 +64,9 @@ class User implements JsonSerializable
             $sql = 'INSERT INTO Users(email, password, accessLevel) VALUES (:email, :password, :accessLevel)';
             $sth = self::$db->prepare($sql);
 
-        } else {
-            // Updating existing user
-            $sql = 'UPDATE Users SET email = :email, password = :password, accessLevel = :accessLevel WHERE id = :id';
-            $sth = self::$db->prepare($sql);
-            $sth->bindValue('id', $user->getId());
-        }
+        } 
         $sth->bindValue('email', $user->getEmail());
-        $sth->bindValue('password', $user->getPassword()); // hashed already see above
+        $sth->bindValue('password', $user->getPassword()); // hashed already, see above
         $sth->bindValue('accessLevel', $user->getAccessLevel());
         $sth->execute();
 
@@ -85,7 +80,7 @@ class User implements JsonSerializable
 
     /* 
     Authenticate user -> needed for operations: 
-        - Log out
+        - Log out (all user level)
         - Add product (if user is admin)
         - Register product (both admin, and user level can do it)
         - View registered product(s) (both admin, and user level can do it)
@@ -112,7 +107,7 @@ class User implements JsonSerializable
             return null; // Alternatively login failed
         }
 
-        // Delete a user account wasn't required for the project
+        // Delete or upate a user account wasn't required for the project
 
         /* A separate load function is necessary, that will enable us to load the user data. 
         It's like a look up function that searches for users by their id without password verification.

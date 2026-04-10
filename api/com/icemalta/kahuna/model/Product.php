@@ -81,7 +81,7 @@ class Product implements JsonSerializable {
 }
 
 
-    // Upsert function to save new product, or, update existing one in db
+    // As updating a product wasn't required the function only adds new products
     public static function save(Product $product): Product
     {
         if($product->getId() === 0) // 0 id possible only if the product didn't exist in the database 
@@ -89,18 +89,13 @@ class Product implements JsonSerializable {
             // New product
             $sql = 'INSERT INTO Products(serial, name, warrantyLength) VALUES (:serial, :name, :warrantyLength)';
             $sth = self::$db->prepare($sql);
-        } else {
-            // Update exisiting product
-            $sql = 'UPDATE Products SET serial = :serial, name = :name, warrantyLength = :warrantyLength WHERE id = :id';
-            $sth = self::$db->prepare($sql);
-            $sth->bindValue('id', $product->getId()); // only existing items have valid id that can be retrieved with getId()
         }
         $sth->bindValue('serial', $product->getSerial());
         $sth->bindValue('name', $product->getName());
         $sth->bindValue('warrantyLength', $product->getWarrantyLength());
         $sth->execute();
 
-        // Ensure that the product had been inserted / updated succesfully
+        // Ensure that the product had been inserted
        if($sth->rowCount() > 0 && $product->getId() === 0) {
         $product->setId(self::$db->lastInsertId());
        }

@@ -150,12 +150,6 @@ $endpoints['signup'] = function(string $requestMethod, array $requestData)
             $user = new User(email: $email, password: $password, accessLevel: $accessLevel);
             $user = User::save($user);
             sendResponse($user, 201);
-        } elseif ($requestMethod === 'PATCH'){
-            // Edit an existing user
-            sendResponse(null, 501, 'Updating a user was not a requirement for this project');
-        } elseif ($requestMethod === 'DELETE'){
-            // Delete user
-             sendResponse(null, 501, 'Delete a user was not a requirement for this project');
         } else {
             sendResponse(null, 405, 'Method not allowed');
         }

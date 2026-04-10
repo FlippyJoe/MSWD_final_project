@@ -41,7 +41,7 @@ Table Products contains the attributes of the products being offered by Kahuna. 
     - not null
     - auto increment
     - primary key
-- serial *(Uniuqe serial number for each of the products, user provided data) *
+- serial *(Uniuqe serial number for each of the products, user provided data)*
     - type: varchar(255)
     - not null
 
@@ -165,7 +165,7 @@ The **Product class** represents the products offered by Kahuna INC. The class i
 
 - **load()**: Returns all products available in the system. No authentication required.
 - **loadBySerial($serial)**: Returns a single product matching the given serial number. Returns null if not found.
-- **save($product)**: Upsert function — inserts a new product if id is 0, otherwise updates the existing record.
+- **save($product)**: Inserts a new product if id is 0. If the id is greater than 0 (the item already exists in the database) a notification will be displayed showing that duplicate product entry is not executable.
 
 ### User class
 The **User class** represents the users of the platform. The class creates user objects, handles registration, authenticates user logins, and loads user data from the database.
@@ -180,7 +180,7 @@ The **User class** represents the users of the platform. The class creates user 
 #### Mehtods implemented in User class:
 
 - **JsonSerialize():** returns an *array* containing the *id*, *email* and *accessLevel* of a user Passwords are excluded for security reasons
-- **save():** handles the creation of new user accounts, or, the update of existing ones
+- **save():** handles the creation of new user accounts. If an existing user tries to sign up again, the same notification will be shown as for duplicate product entry.
 - **authenticate():** verifies login credentials
     - finds *user* by email
     - if found, compers the provided password with the stored hashed password
@@ -283,7 +283,7 @@ After selected the environment:
 4. **Add products** ('/product') using the admin account
 5. **Logout** as admin ('/logut')
 6. **Login** as client ('/login')
-7. **Register** a product ('/registration') using a product serial from step 4, or the list provided in the project description
+7. **Register** a product ('/registration') using the product serial from step 4, or the list provided in the project description
 8. **View all registrations** ('/registration')
 9. **View specific registration** ('/registration/{serial}')
 10. **Logout** as client ('/logout')
@@ -304,23 +304,23 @@ This endpoint handles the product related requests
 
 #### Retrieve all products
 
-Request Method: GET
-Postman URL: {{base_uri}}/product
-Access level: all
+Request Method: GET  
+Postman URL: {{base_uri}}/product  
+Access level: all  
 Authentication: not required
 
 Refers to the load() method initialized in Product class. Returns the object of newly added product with status code 200 *ok*.
 
 #### Add product
 
-Request Method: POST
-Postman URL: {{base_uri}}/product
-Access Level: admin
+Request Method: POST  
+Postman URL: {{base_uri}}/product  
+Access Level: admin  
 Authentication: required
 
-Product attributes can be set in Postman -> Body -> add values to each of they keys:
-    - serial *(Serial number, unique to for each product)*
-    - name *(Product name)*
+Product attributes can be set in Postman -> Body -> add values to each of they keys:  
+    - serial *(Serial number, unique to for each product)*  
+    - name *(Product name)*  
     - warrantyLength *(Greater than 0, integer. Length of warranty in years)*
 All fields are required.
 
@@ -337,14 +337,14 @@ In the event of adding a product with existing serial the item won't be added an
 ### signup endpoint
 Handles the registration of new users. 
 
-Request Method: POST
-Postman URL: {{base_uri}}/signup
-Access Level: all
+Request Method: POST  
+Postman URL: {{base_uri}}/signup  
+Access Level: all  
 Authentication: not required
 
 Fields:
-email: a unique user email - required
-password: password set by user - required
+email: a unique user email - required  
+password: password set by user - required  
 access level: Can be *client* or *admin*. - not required. If left empty, it is defaulted to 'client'
 
 Returns the user object and status code 201 *Created*
@@ -352,14 +352,12 @@ Returns the user object and status code 201 *Created*
 ### login endpoint
 Handles the log in process for registered users.
 
-Request Method: POST
-Postman URL: {{base_uri}}/login
-Access Level: all
+Request Method: POST  
+Postman URL: {{base_uri}}/login  
+Access Level: all  
 Authentication: not required
 
-Fields
-email
-password
+Fields: email, password
 
 Values to be entered in Body -> form-data
 
@@ -386,9 +384,9 @@ Token will be destroyed.
 ### registration endpoint
 Handles the product registration
 
-Request Method: POST
-Postman URL: {{base_uri}}/registration
-Access Level: all
+Request Method: POST  
+Postman URL: {{base_uri}}/registration  
+Access Level: all  
 Authentication: required
 
 Fields
@@ -402,14 +400,14 @@ Upon successful registration it returns the product object with status code 200 
 
 #### Retrieve all registrations
 Request Method: GET
-Postman URL: {{base_url}}/registration
+Postman URL: {{base_url}}/registration  
 Authentication: required
 
 Returns all registered products for the logged in user, including remaining warranty for each item- with status code 200 *ok*
 
 #### Retrieve registration by serial
-Request Method: GET
-Postman URL: {{base_url}}/registration/{serial}
+Request Method: GET  
+Postman URL: {{base_url}}/registration/{serial}  
 Authentication: required
 
 

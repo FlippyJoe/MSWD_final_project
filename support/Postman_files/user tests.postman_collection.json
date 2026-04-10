@@ -17,7 +17,7 @@
           "formdata": [
             {
               "key": "email",
-              "value": "client_02@kahuna.com",
+              "value": "admin_007@kahuna.com",
               "type": "text",
               "uuid": "89012874-3708-43bf-a7f1-94ac679932ac"
             },
@@ -29,7 +29,7 @@
             },
             {
               "key": "accessLevel",
-              "value": "",
+              "value": "admin",
               "type": "text",
               "uuid": "fe1e2b20-60e1-4ad6-a81b-4cc87e9d84e7"
             }
@@ -72,7 +72,7 @@
           "formdata": [
             {
               "key": "email",
-              "value": "admin_03@kahuna.com",
+              "value": "admin_007@kahuna.com",
               "type": "text",
               "uuid": "cc3b26ea-134f-43bc-bf4c-42f73ca3486d"
             },
